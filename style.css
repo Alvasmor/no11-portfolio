@@ -1,0 +1,302 @@
+/* Farver og fælles typografi */
+:root {
+  --blaa: #435565;
+  --creme: #f7f5f1;
+  --hvid: #fff;
+  --lyseblaa: #dde5eb;
+  --felt: #fbfaf8;
+  --kant: #b7c4ce;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--blaa);
+  font: 500 16px/1.35 "Manrope", sans-serif;
+}
+
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3, .linje { font-family: "Cormorant Garamond", Georgia, serif; }
+h1, h2, article h3 { font-weight: 500; }
+h2 { text-align: center; font-size: min(5vw, 60px); }
+h3 { font-size: 32px; }
+img { display: block; width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:hover, .kort a:hover span { text-decoration: underline; }
+.kort a:hover, .knap:hover { text-decoration: none; }
+:focus-visible { outline: 3px solid var(--blaa); outline-offset: 5px; }
+
+section { padding: 48px 5% 0; }
+.hero, #projekter, #om { background: var(--creme); }
+.intro {
+  margin: 22px auto 50px;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* Skillelinjer med brandets tal */
+.linje {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  max-width: 1065px;
+  height: 160px;
+  margin: auto;
+  font-size: 32px;
+  font-weight: 700;
+}
+.linje::before, .linje::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--blaa);
+}
+
+/* Menu og introduktion */
+nav, .hero > div {
+  max-width: 950px;
+  width: 90%;
+  margin: auto;
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 200px;
+  overflow: hidden;
+  font-weight: 600;
+}
+.logo { width: 180px; }
+.logo img {
+  transform: scale(1.7);
+  filter: brightness(.88) contrast(1.32);
+  pointer-events: none;
+}
+@media (min-width: 961px) {
+  nav { height: 170px; }
+}
+nav a:focus-visible { outline-offset: -3px; }
+nav a:not(.logo) { padding: 8px; }
+nav details { display: none; }
+
+.hero {
+  padding: 22px 0 28px;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+}
+.hero strong { font-size: 22px; }
+.hero p { max-width: 670px; }
+h1 {
+  font-size: min(6vw, 72px);
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+  margin: 8px 0;
+}
+.knap {
+  display: inline-block;
+  background: var(--blaa);
+  color: var(--hvid);
+  padding: 14px 24px;
+  border-radius: 16px;
+  font: 400 16px "Manrope", sans-serif;
+  margin-top: 20px;
+  transition: opacity .2s;
+}
+a.knap:hover { opacity: .85; }
+
+/* Kompetencer */
+.kort {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7%;
+  max-width: 990px;
+  margin: auto;
+}
+.kort a {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lyseblaa);
+  aspect-ratio: .89;
+  border-radius: 28px;
+}
+/* PNG-filerne har gennemsigtig luft langs siderne */
+.illustration img {
+  width: 106%;
+  flex-shrink: 0;
+  object-fit: contain;
+  transition: transform .2s;
+}
+.kort a:hover img { transform: translateY(-4px); }
+.kort h3 { margin: 16px 0; }
+.kort p { min-height: 4.1em; margin-bottom: 24px; }
+.kort span { font-size: 18px; margin-top: auto; }
+.kort span, #kontakt a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.kort a:hover span, #kontakt a:hover { text-decoration-thickness: 2px; }
+
+/* Cases med skiftende billedplacering */
+#projekter .intro { max-width: 470px; font-size: 16px; letter-spacing: .04em; }
+article {
+  display: grid;
+  grid-template-columns: 42% 54%;
+  column-gap: 4%;
+  align-items: center;
+  margin: auto;
+  max-width: 980px;
+  letter-spacing: -.025em;
+}
+/* Lige meget luft på begge sider af skillelinjen */
+article + article {
+  margin-top: 47px;
+  padding-top: 47px;
+  border-top: 1px solid rgb(67 85 101 / 30%);
+}
+/* På store skærme står billedet ved siden af begge tekstrækker */
+article figure { grid-column: 2; grid-row: 1 / 3; }
+#pusterum { grid-template-columns: 56% 42%; column-gap: 2%; }
+#pusterum figure { grid-column: 1; }
+small { font-size: 12px; }
+article h3 { font-size: 46px; }
+.undertitel {
+  max-width: 365px;
+  padding: 8px 0 14px;
+  border-bottom: 1px solid var(--blaa);
+  font: italic 500 20px "Cormorant Garamond", Georgia, serif;
+}
+.vaerktoejer { margin-top: 12px; font-size: 13px; line-height: 1.6; }
+h4 { font-weight: 600; }
+figure { text-align: center; }
+figcaption { margin-top: 8px; }
+
+/* Portræt og kontakt */
+#om { padding: 0 3%; }
+.profil, .kontaktfelt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1120px;
+  margin: auto;
+  align-items: center;
+}
+.profil img { width: 96%; }
+@media (min-width: 961px) {
+  .profil img { width: 86.4%; margin: auto; }
+}
+.profil h2, #kontakt h2 { font-size: 46px; font-style: italic; }
+.profil h2 { text-align: left; font-weight: 700; }
+.profil p { margin-top: 30px; font-size: 18px; line-height: 1.7; }
+#om .linje { width: 95.75%; }
+#kontakt .intro { max-width: 560px; font-size: 18px; }
+.kontaktfelt { max-width: 1010px; align-items: start; }
+.oplysninger { overflow-wrap: anywhere; }
+.oplysninger h3 { margin-bottom: 16px; }
+.oplysninger p, .oplysninger a { display: block; margin-bottom: 32px; }
+form { font-size: 14px; overflow-wrap: anywhere; }
+form p { margin-bottom: 10px; }
+::placeholder { color: var(--blaa); opacity: .9; }
+input, textarea {
+  display: block;
+  width: 100%;
+  margin: 10px 0 18px;
+  padding: 16px;
+  height: 66px;
+  font: inherit;
+  color: inherit;
+  background: var(--felt);
+  border: 1px solid var(--kant);
+  border-radius: 4px;
+}
+textarea { height: 150px; resize: vertical; }
+button.knap {
+  margin-top: 8px;
+  border: none;
+  border-radius: 4px;
+  height: 66px;
+  cursor: not-allowed;
+}
+button span { margin-left: 30px; font-size: 20px; }
+
+/* Tablet */
+@media (max-width: 960px) {
+  .logo img { transform: scale(1.15); }
+  .kort { gap: 3%; }
+  h3 { font-size: 26px; }
+  .profil p { margin-top: 24px; }
+  .profil h2, #kontakt h2, article h3 { font-size: 38px; }
+  .linje { height: 110px; }
+}
+
+/* Mobilmenu og indhold i én kolonne */
+@media (max-width: 740px) {
+  nav {
+    display: block;
+    position: relative;
+    height: auto;
+  }
+  nav > a:not(.logo) { display: none; }
+  .logo {
+    position: absolute;
+    width: 88px;
+    height: 96px;
+    overflow: hidden;
+  }
+  .logo img { transform: translateY(3px) scale(2); }
+  .logo:focus-visible { isolation: isolate; }
+  .logo:focus-visible img { position: relative; z-index: -1; }
+  nav details { display: block; padding: 24px 0; }
+  nav summary {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    cursor: pointer;
+  }
+  nav summary:focus-visible { outline-offset: -3px; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { width: 27px; height: 1px; background: var(--blaa); }
+  nav details a { display: block; text-align: right; line-height: 28px; }
+  nav details a:first-of-type { margin-top: 24px; }
+  .hero { font-size: 17px; padding: 40px 0; }
+  .hero strong { font-size: 15px; }
+  h1 { font-size: min(12vw, 60px); line-height: 1.15; }
+  h2 { font-size: 38px; }
+  .intro { font-size: 17px; margin-bottom: 34px; }
+  .kort, article, #pusterum, .profil, .kontaktfelt {
+    grid-template-columns: 100%;
+    gap: 36px;
+    max-width: 490px;
+  }
+  .kort { max-width: 300px; }
+  .illustration { width: 90%; align-self: center; }
+  .kort p { min-height: 0; margin-bottom: 12px; }
+  article, #pusterum { gap: 18px; }
+  article figure, #pusterum figure { grid-column: 1; grid-row: auto; }
+  article h4:first-child { margin-top: 0; }
+  article + article { margin-top: 32px; padding-top: 32px; }
+  #om { padding: 0 5%; }
+  #om .linje { width: 100%; }
+  .profil img { width: 86.4%; max-width: 288px; margin: auto; }
+  .profil p { font-size: 16px; }
+
+  /* Kortere afstand mellem kontaktoplysninger på mobil */
+  .oplysninger h3 { margin-bottom: 10px; }
+  .oplysninger p, .oplysninger a { margin-bottom: 22px; }
+  .oplysninger a { padding-block: 6px; }
+  .oplysninger p:last-child { margin-bottom: 0; }
+  input, textarea { font-size: 16px; }
+}
